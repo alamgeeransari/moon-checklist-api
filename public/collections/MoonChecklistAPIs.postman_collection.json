@@ -1,0 +1,295 @@
+{
+  "info": {
+    "name": "Moon Checklist APIs",
+    "_postman_id": "9f4a1a43-7a9f-4d7a-9d24-6e5c0f21d1a1",
+    "description": "Collection for Moon Checklist API v1 with Auth and Checklist endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"secret1234\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "auth", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/auth/refresh",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "auth", "refresh"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "auth", "logout"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Checklist",
+      "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+      "item": [
+        {
+          "name": "List Checklists",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklists",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklists"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Checklist",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_id\": 1,\n  \"task_id\": 1,\n  \"version\": \"1.0.0\",\n  \"release_type\": \"Minor\",\n  \"bug_type\": null,\n  \"remarks\": \"Initial\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklists",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklists"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Checklist",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklists/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklists", ":id"],
+              "variable": [{ "key": "id", "value": "1" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Checklist",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"remarks\": \"Updated notes\"\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklists/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklists", ":id"],
+              "variable": [{ "key": "id", "value": "1" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Checklist",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklists/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklists", ":id"],
+              "variable": [{ "key": "id", "value": "1" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Restore Checklist",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklists/:id/restore",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklists", ":id", "restore"],
+              "variable": [{ "key": "id", "value": "1" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Force Delete Checklist",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklists/:id/force",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklists", ":id", "force"],
+              "variable": [{ "key": "id", "value": "1" }]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+    ,
+    {
+      "name": "Checklist Answers",
+      "auth": { "type": "bearer", "bearer": [ { "key": "token", "value": "{{token}}", "type": "string" } ] },
+      "item": [
+        {
+          "name": "List Answers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklist-answers?checklist_id=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklist-answers"],
+              "query": [{"key":"checklist_id","value":"1"}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Answer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"checklist_id\": 1,\n  \"checklist_question_id\": 1,\n  \"talent_id\": 1,\n  \"answer\": \"Yes\",\n  \"remarks\": \"Looks good\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklist-answers",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklist-answers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Answer",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklist-answers/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklist-answers", ":id"],
+              "variable": [{ "key": "id", "value": "1" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Answer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"answer\": \"No\",\n  \"remarks\": \"Adjusted\"\n}" },
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklist-answers/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklist-answers", ":id"],
+              "variable": [{ "key": "id", "value": "1" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Answer",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklist-answers/:id",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklist-answers", ":id"],
+              "variable": [{ "key": "id", "value": "1" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Restore Answer",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklist-answers/:id/restore",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklist-answers", ":id", "restore"],
+              "variable": [{ "key": "id", "value": "1" }]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Force Delete Answer",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/api/{{version}}/checklist-answers/:id/force",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "{{version}}", "checklist-answers", ":id", "force"],
+              "variable": [{ "key": "id", "value": "1" }]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost" },
+    { "key": "version", "value": "v1" },
+    { "key": "token", "value": "" }
+  ]
+}
